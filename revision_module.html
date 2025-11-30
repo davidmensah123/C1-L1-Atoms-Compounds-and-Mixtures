@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEMatrix Revision: Atoms, Elements, Compounds and Mixtures</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Professional Pairing (Montserrat + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Professional Typography Setup */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slightly cleaner slate background */
+            color: #334155; /* Softer dark gray for better readability */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.02em; /* Tighter tracking for a modern professional look */
+        }
+
+        /* Subtle grid background */
+        .matrix-bg {
+            background-image: 
+                linear-gradient(rgba(226, 232, 240, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Quiz Feedback Styles */
+        .correct-answer {
+            background-color: #ecfdf5 !important;
+            border-color: #059669 !important;
+            color: #065f46 !important;
+            font-weight: 600;
+        }
+        .wrong-answer {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #991b1b !important;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #64748b;
+            border-radius: 4px;
+        }
+        
+        /* Smooth Fade In */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Input focus states for better accessibility/pro feel */
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+    </style>
+</head>
+<body class="matrix-bg min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-slate-900 text-white shadow-lg sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-cyan-500 p-1.5 rounded-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <span class="brand-font text-lg font-bold tracking-tight text-white">STEMatrix</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-2">
+                        <button onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-md text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition" id="btn-home">Overview</button>
+                        <button onclick="switchTab('atoms')" class="nav-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition" id="btn-atoms">Structure</button>
+                        <button onclick="switchTab('classification')" class="nav-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition" id="btn-classification">Elements & Compounds</button>
+                        <button onclick="switchTab('reactions')" class="nav-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition" id="btn-reactions">Naming & Balancing</button>
+                        <button onclick="switchTab('quiz')" class="nav-btn px-4 py-2 rounded-md text-sm font-bold bg-cyan-600 text-white hover:bg-cyan-500 transition shadow-md" id="btn-quiz">Final Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <!-- HOME TAB -->
+        <div id="tab-home" class="tab-content fade-in">
+            <div class="text-center mb-16">
+                <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4 inline-block">Revision Module 1.0</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">Atoms, Elements,<br>Compounds & Mixtures</h1>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">A comprehensive interactive guide to fundamental chemistry concepts. Master atomic structure and chemical equations.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center text-slate-800">
+                        <div class="bg-cyan-100 p-2 rounded-lg mr-3">
+                            <svg class="w-5 h-5 text-cyan-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        Learning Objectives
+                    </h2>
+                    <ul class="space-y-4 text-slate-600">
+                        <li class="flex items-start">
+                            <span class="mr-3 text-cyan-500 font-bold">01.</span> 
+                            <span>Describe the fundamental difference between atoms, elements, and compounds.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-3 text-cyan-500 font-bold">02.</span> 
+                            <span>Identify atomic structure components: protons, neutrons, and electrons.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-3 text-cyan-500 font-bold">03.</span> 
+                            <span>Apply standard IUPAC rules for naming simple chemical compounds.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-3 text-cyan-500 font-bold">04.</span> 
+                            <span>Complete word equations and correctly balance symbol equations.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl shadow-xl flex flex-col justify-center items-center text-center text-white">
+                    <h2 class="text-3xl font-bold mb-4">Start Revision</h2>
+                    <p class="text-slate-300 mb-8 max-w-sm">Begin with atomic structure or jump straight to the classification of matter.</p>
+                    <button onclick="switchTab('atoms')" class="bg-cyan-500 text-white px-10 py-4 rounded-xl font-bold hover:bg-cyan-400 transition transform hover:scale-105 shadow-lg flex items-center">
+                        Launch Module
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ATOMS STRUCTURE TAB -->
+        <div id="tab-atoms" class="tab-content hidden fade-in">
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
+                <h2 class="text-3xl font-bold text-slate-900">Atomic Structure</h2>
+                <span class="text-slate-400 font-medium text-sm">Part 1 of 4</span>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Definition</h3>
+                        <p class="text-slate-600 mb-4 leading-relaxed">All substances are made up of atoms. An atom is the <span class="font-semibold text-slate-900 bg-yellow-100 px-1">smallest part of an element</span> that can exist chemically.</p>
+                        <p class="text-slate-600 leading-relaxed">Atoms participate in chemical reactions where they are rearranged, but <span class="font-bold text-red-600">never created or destroyed</span>. This fundamental principle is known as the <strong>Law of Conservation of Matter</strong>.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Sub-atomic Particles</h3>
+                        <div class="overflow-hidden rounded-xl border border-slate-200">
+                            <table class="min-w-full text-left text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-6 py-3 font-bold text-slate-900">Particle</th>
+                                        <th class="px-6 py-3 font-bold text-slate-900">Location</th>
+                                        <th class="px-6 py-3 font-bold text-slate-900">Charge</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="bg-white">
+                                        <td class="px-6 py-4 font-medium text-red-600">Proton</td>
+                                        <td class="px-6 py-4 text-slate-600">Nucleus</td>
+                                        <td class="px-6 py-4 font-bold">+1</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/50">
+                                        <td class="px-6 py-4 font-medium text-slate-600">Neutron</td>
+                                        <td class="px-6 py-4 text-slate-600">Nucleus</td>
+                                        <td class="px-6 py-4 font-bold text-slate-400">0</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="px-6 py-4 font-medium text-blue-600">Electron</td>
+                                        <td class="px-6 py-4 text-slate-600">Shells</td>
+                                        <td class="px-6 py-4 font-bold">-1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-8 flex flex-col items-center justify-center text-white relative overflow-hidden shadow-2xl min-h-[400px]">
+                    <h3 class="absolute top-6 left-6 text-slate-400 font-bold tracking-widest text-sm uppercase">Model: Beryllium (Be)</h3>
+                    <div class="text-xs font-mono absolute top-6 right-6 text-slate-400 bg-slate-800 px-2 py-1 rounded">No: 4 | Mass: 9</div>
+                    
+                    <!-- SVG Atom Model (Corrected 2+2 Configuration) -->
+                    <svg viewBox="0 0 300 300" class="w-full h-full max-w-sm">
+                        <!-- Electron Shells -->
+                        <circle cx="150" cy="150" r="60" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+                        <circle cx="150" cy="150" r="110" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+                        
+                        <!-- Inner Shell: 2 Electrons (Top and Bottom) -->
+                        <circle cx="150" cy="90" r="9" fill="#38bdf8" stroke="#0ea5e9" stroke-width="2">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="150" cy="210" r="9" fill="#38bdf8" stroke="#0ea5e9" stroke-width="2">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Outer Shell: 2 Electrons (Left and Right) -->
+                        <circle cx="260" cy="150" r="9" fill="#38bdf8" stroke="#0ea5e9" stroke-width="2">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="8s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="40" cy="150" r="9" fill="#38bdf8" stroke="#0ea5e9" stroke-width="2">
+                            <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="8s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Nucleus -->
+                        <g transform="translate(135, 135)">
+                            <circle cx="10" cy="10" r="8" fill="#f87171" /><circle cx="20" cy="20" r="8" fill="#f87171" /><circle cx="10" cy="25" r="8" fill="#f87171" /><circle cx="25" cy="10" r="8" fill="#f87171" />
+                            <circle cx="20" cy="5" r="8" fill="#94a3b8" /><circle cx="5" cy="20" r="8" fill="#94a3b8" /><circle cx="25" cy="25" r="8" fill="#94a3b8" /><circle cx="15" cy="15" r="8" fill="#94a3b8" /><circle cx="0" cy="10" r="8" fill="#94a3b8" />
+                        </g>
+                    </svg>
+                    <div class="mt-8 flex gap-4 text-xs font-semibold tracking-wide uppercase">
+                        <span class="text-red-400 flex items-center"><span class="w-2 h-2 rounded-full bg-red-400 mr-2"></span>Protons (4)</span>
+                        <span class="text-slate-400 flex items-center"><span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span>Neutrons (5)</span>
+                        <span class="text-sky-400 flex items-center"><span class="w-2 h-2 rounded-full bg-sky-400 mr-2"></span>Electrons (4)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLASSIFICATION TAB -->
+        <div id="tab-classification" class="tab-content hidden fade-in">
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
+                <h2 class="text-3xl font-bold text-slate-900">Matter Classification</h2>
+                <span class="text-slate-400 font-medium text-sm">Part 2 of 4</span>
+            </div>
+            
+            <!-- Interactive Visualizer -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8">
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="setVisualizer('element')" class="px-8 py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 font-bold hover:bg-blue-100 hover:border-blue-300 focus:ring-2 focus:ring-blue-400 transition shadow-sm">Show Element</button>
+                    <button onclick="setVisualizer('compound')" class="px-8 py-3 rounded-xl border border-green-200 bg-green-50 text-green-700 font-bold hover:bg-green-100 hover:border-green-300 focus:ring-2 focus:ring-green-400 transition shadow-sm">Show Compound</button>
+                    <button onclick="setVisualizer('mixture')" class="px-8 py-3 rounded-xl border border-purple-200 bg-purple-50 text-purple-700 font-bold hover:bg-purple-100 hover:border-purple-300 focus:ring-2 focus:ring-purple-400 transition shadow-sm">Show Mixture</button>
+                </div>
+
+                <div class="h-72 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-center relative overflow-hidden" id="particle-container">
+                    <p class="text-slate-400 font-medium">Select a category above to visualize molecular structure</p>
+                </div>
+                <div id="definition-text" class="mt-6 text-center font-medium text-lg text-slate-700 min-h-[3rem] px-4"></div>
+            </div>
+
+            <!-- Periodic Table Vector Diagram -->
+            <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Periodic Table Classification</h3>
+                        <p class="text-sm text-slate-500">Visualizing Metals, Metalloids, and Non-Metals</p>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex gap-4 mt-4 md:mt-0 text-xs font-bold uppercase tracking-wide">
+                        <div class="flex items-center"><span class="w-4 h-4 bg-sky-200 border border-sky-300 rounded mr-2"></span> Metals</div>
+                        <div class="flex items-center"><span class="w-4 h-4 bg-amber-200 border border-amber-300 rounded mr-2"></span> Metalloids</div>
+                        <div class="flex items-center"><span class="w-4 h-4 bg-green-200 border border-green-300 rounded mr-2"></span> Non-Metals</div>
+                    </div>
+                </div>
+
+                <div class="w-full overflow-x-auto pb-4">
+                    <svg viewBox="0 0 920 520" class="w-full min-w-[700px] select-none">
+                        <defs>
+                            <style>
+                                .pt-cell { stroke: white; stroke-width: 1px; }
+                                .pt-text { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; fill: #334155; text-anchor: middle; dominant-baseline: middle; }
+                                .pt-label { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 800; fill: #64748b; opacity: 0.15; text-anchor: middle; dominant-baseline: middle; pointer-events: none;}
+                            </style>
+                        </defs>
+                        
+                        <!-- NON-METALS (Green) -->
+                        <!-- Hydrogen -->
+                        <rect x="0" y="0" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="25" class="pt-text">H</text>
+                        
+                        <!-- Noble Gases (Right Column) - CORRECTED Y COORDINATES FOR TEXT -->
+                        <g transform="translate(850, 0)">
+                            <rect y="0" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="25" class="pt-text">He</text>
+                            <rect y="50" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="75" class="pt-text">Ne</text>
+                            <rect y="100" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="125" class="pt-text">Ar</text>
+                            <rect y="150" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="175" class="pt-text">Kr</text>
+                            <rect y="200" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="225" class="pt-text">Xe</text>
+                            <rect y="250" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="25" y="275" class="pt-text">Rn</text>
+                        </g>
+
+                        <!-- Other Non-Metals -->
+                        <!-- Row 2 -->
+                        <rect x="650" y="50" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="675" y="75" class="pt-text">C</text>
+                        <rect x="700" y="50" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="725" y="75" class="pt-text">N</text>
+                        <rect x="750" y="50" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="775" y="75" class="pt-text">O</text>
+                        <rect x="800" y="50" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="825" y="75" class="pt-text">F</text>
+                        <!-- Row 3 -->
+                        <rect x="700" y="100" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="725" y="125" class="pt-text">P</text>
+                        <rect x="750" y="100" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="775" y="125" class="pt-text">S</text>
+                        <rect x="800" y="100" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="825" y="125" class="pt-text">Cl</text>
+                        <!-- Row 4 -->
+                        <rect x="750" y="150" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="775" y="175" class="pt-text">Se</text>
+                        <rect x="800" y="150" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="825" y="175" class="pt-text">Br</text>
+                        <!-- Row 5 -->
+                        <rect x="800" y="200" width="50" height="50" class="pt-cell" fill="#bbf7d0" rx="4" /><text x="825" y="225" class="pt-text">I</text>
+
+                        <!-- METALLOIDS (Amber) -->
+                        <rect x="600" y="50" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="625" y="75" class="pt-text">B</text>
+                        <rect x="650" y="100" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="675" y="125" class="pt-text">Si</text>
+                        <rect x="650" y="150" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="675" y="175" class="pt-text">Ge</text>
+                        <rect x="700" y="150" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="725" y="175" class="pt-text">As</text>
+                        <rect x="700" y="200" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="725" y="225" class="pt-text">Sb</text>
+                        <rect x="750" y="200" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="775" y="225" class="pt-text">Te</text>
+                        <rect x="750" y="250" width="50" height="50" class="pt-cell" fill="#fde68a" rx="4" /><text x="775" y="275" class="pt-text">Po</text>
+
+                        <!-- METALS (Blue) -->
+                        <!-- Group 1 & 2 -->
+                        <g transform="translate(0, 50)">
+                            <rect width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="25" class="pt-text">Li</text>
+                            <rect x="50" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="25" class="pt-text">Be</text>
+                            <rect y="50" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="75" class="pt-text">Na</text>
+                            <rect x="50" y="50" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="75" class="pt-text">Mg</text>
+                            <rect y="100" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="125" class="pt-text">K</text>
+                            <rect x="50" y="100" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="125" class="pt-text">Ca</text>
+                            <rect y="150" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="175" class="pt-text">Rb</text>
+                            <rect x="50" y="150" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="175" class="pt-text">Sr</text>
+                            <rect y="200" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="225" class="pt-text">Cs</text>
+                            <rect x="50" y="200" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="225" class="pt-text">Ba</text>
+                            <rect y="250" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="275" class="pt-text">Fr</text>
+                            <rect x="50" y="250" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="275" class="pt-text">Ra</text>
+                        </g>
+
+                        <!-- Transition Metals Grid (Rows 4-7, Cols 3-12) -->
+                        <g transform="translate(100, 150)">
+                            <!-- Row 4 -->
+                            <rect x="0" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="25" y="25" class="pt-text">Sc</text>
+                            <rect x="50" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="75" y="25" class="pt-text">Ti</text>
+                            <rect x="100" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="125" y="25" class="pt-text">V</text>
+                            <rect x="150" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="175" y="25" class="pt-text">Cr</text>
+                            <rect x="200" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="225" y="25" class="pt-text">Mn</text>
+                            <rect x="250" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="275" y="25" class="pt-text">Fe</text>
+                            <rect x="300" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="325" y="25" class="pt-text">Co</text>
+                            <rect x="350" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="375" y="25" class="pt-text">Ni</text>
+                            <rect x="400" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="425" y="25" class="pt-text">Cu</text>
+                            <rect x="450" y="0" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="475" y="25" class="pt-text">Zn</text>
+                            
+                            <!-- Simple Grid for remaining rows to avoid clutter but show structure -->
+                            <!-- Row 5 -->
+                            <rect x="0" y="50" width="500" height="50" fill="#bae6fd" stroke="white" stroke-width="2" rx="4" opacity="0.3" />
+                            <!-- Row 6 -->
+                            <rect x="0" y="100" width="500" height="50" fill="#bae6fd" stroke="white" stroke-width="2" rx="4" opacity="0.3" />
+                            <!-- Row 7 -->
+                            <rect x="0" y="150" width="500" height="50" fill="#bae6fd" stroke="white" stroke-width="2" rx="4" opacity="0.3" />
+                            
+                            <!-- Label overlay -->
+                            <text x="250" y="125" class="pt-label">TRANSITION METALS</text>
+                        </g>
+
+                        <!-- Post-Transition Metals -->
+                        <rect x="600" y="100" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="625" y="125" class="pt-text">Al</text>
+                        <rect x="600" y="150" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="625" y="175" class="pt-text">Ga</text>
+                        <rect x="600" y="200" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="625" y="225" class="pt-text">In</text>
+                        <rect x="650" y="200" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="675" y="225" class="pt-text">Sn</text>
+                        <rect x="600" y="250" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="625" y="275" class="pt-text">Tl</text>
+                        <rect x="650" y="250" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="675" y="275" class="pt-text">Pb</text>
+                        <rect x="700" y="250" width="50" height="50" class="pt-cell" fill="#bae6fd" rx="4" /><text x="725" y="275" class="pt-text">Bi</text>
+
+                        <!-- Lanthanides & Actinides (Bottom Grid) -->
+                        <g transform="translate(100, 370)">
+                             <!-- Top Row -->
+                             <rect width="750" height="50" fill="#bae6fd" stroke="white" stroke-width="2" rx="4" opacity="0.3" />
+                             <!-- Bottom Row -->
+                             <rect y="50" width="750" height="50" fill="#bae6fd" stroke="white" stroke-width="2" rx="4" opacity="0.3" />
+                             <text x="375" y="50" class="pt-label">LANTHANIDES & ACTINIDES</text>
+                        </g>
+
+                        <!-- Staircase Line (Thick visual guide) -->
+                        <path d="M600 50 h50 v50 h50 v50 h50 v50 h50 v50 h50 v50" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- REACTIONS TAB -->
+        <div id="tab-reactions" class="tab-content hidden fade-in">
+             <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
+                <h2 class="text-3xl font-bold text-slate-900">Naming & Balancing</h2>
+                <span class="text-slate-400 font-medium text-sm">Part 3 of 4</span>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Naming Section -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                        <span class="bg-indigo-100 text-indigo-700 rounded-lg w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">1</span>
+                        Completing Word Equations
+                    </h3>
+                    
+                    <!-- Rule 1: -IDE -->
+                    <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl mb-6">
+                        <h4 class="font-bold text-indigo-900 text-sm mb-1">Concept 1: The "-ide" Rule</h4>
+                        <p class="text-xs text-indigo-800/80 leading-relaxed">When a metal reacts with a non-metal, the resulting compound name typically ends in <strong>-ide</strong>.</p>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="pb-4 border-b border-slate-100 last:border-0">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">1. Calcium + Bromine → ?</p>
+                            <div class="flex gap-3 items-center">
+                                <select id="we-1" class="w-full border border-slate-300 rounded-lg text-sm px-4 py-2.5 bg-white text-slate-700" onchange="checkWordEq(1)">
+                                    <option value="">Select product...</option>
+                                    <option value="wrong1">Calcium bromine</option>
+                                    <option value="correct">Calcium bromide</option>
+                                    <option value="wrong2">Calcium bromate</option>
+                                </select>
+                                <span id="we-fb-1" class="text-xl min-w-[24px]"></span>
+                            </div>
+                        </div>
+                        <div class="pb-4 border-b border-slate-100 last:border-0">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">2. Potassium + Iodine → ?</p>
+                            <div class="flex gap-3 items-center">
+                                <select id="we-2" class="w-full border border-slate-300 rounded-lg text-sm px-4 py-2.5 bg-white text-slate-700" onchange="checkWordEq(2)">
+                                    <option value="">Select product...</option>
+                                    <option value="correct">Potassium iodide</option>
+                                    <option value="wrong1">Potassium iodine</option>
+                                    <option value="wrong2">Potassium iodate</option>
+                                </select>
+                                <span id="we-fb-2" class="text-xl min-w-[24px]"></span>
+                            </div>
+                        </div>
+                        <div class="pb-4 border-b border-slate-100 last:border-0">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">3. Aluminium + Fluorine → ?</p>
+                            <div class="flex gap-3 items-center">
+                                <select id="we-3" class="w-full border border-slate-300 rounded-lg text-sm px-4 py-2.5 bg-white text-slate-700" onchange="checkWordEq(3)">
+                                    <option value="">Select product...</option>
+                                    <option value="wrong1">Aluminium fluorine</option>
+                                    <option value="wrong2">Aluminium fluoxide</option>
+                                    <option value="correct">Aluminium fluoride</option>
+                                </select>
+                                <span id="we-fb-3" class="text-xl min-w-[24px]"></span>
+                            </div>
+                        </div>
+                        <div class="pb-4 last:border-0">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">4. Iron + Sulphur → ?</p>
+                            <div class="flex gap-3 items-center">
+                                <select id="we-4" class="w-full border border-slate-300 rounded-lg text-sm px-4 py-2.5 bg-white text-slate-700" onchange="checkWordEq(4)">
+                                    <option value="">Select product...</option>
+                                    <option value="correct">Iron sulphide</option>
+                                    <option value="wrong1">Iron sulphate</option>
+                                    <option value="wrong2">Iron sulphur</option>
+                                </select>
+                                <span id="we-fb-4" class="text-xl min-w-[24px]"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Separator for Rule 2 -->
+                    <div class="my-8 border-t-2 border-slate-100 border-dashed"></div>
+
+                    <!-- Rule 2: -ATE -->
+                    <div class="bg-purple-50 border border-purple-100 p-4 rounded-xl mb-6">
+                        <h4 class="font-bold text-purple-900 text-sm mb-1">Concept 2: The "-ate" Rule</h4>
+                        <p class="text-xs text-purple-800/80 leading-relaxed">
+                            When <strong>three or more</strong> elements react, and one of them is <strong>Oxygen</strong>, the compound name usually ends in <strong>-ate</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Static Examples -->
+                    <div class="bg-slate-50 p-4 rounded-lg mb-6 border border-slate-200">
+                        <p class="text-xs font-bold text-slate-500 uppercase mb-2 tracking-wider">Examples</p>
+                        <ul class="space-y-3 text-sm text-slate-700 font-mono">
+                            <li class="bg-white p-2 border border-slate-200 rounded">Sodium + Carbon + Oxygen <br>→ <span class="font-bold text-purple-700">Sodium Carbonate</span></li>
+                            <li class="bg-white p-2 border border-slate-200 rounded">Potassium + Sulphur + Oxygen <br>→ <span class="font-bold text-purple-700">Potassium Sulphate</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Practice -ATE -->
+                    <div class="space-y-5">
+                         <div class="pb-4 border-b border-slate-100 last:border-0">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">5. Calcium + Carbon + Oxygen → ?</p>
+                            <div class="flex gap-3 items-center">
+                                <select id="we-5" class="w-full border border-slate-300 rounded-lg text-sm px-4 py-2.5 bg-white text-slate-700" onchange="checkWordEq(5)">
+                                    <option value="">Select product...</option>
+                                    <option value="wrong1">Calcium Carbide</option>
+                                    <option value="wrong2">Calcium Oxide</option>
+                                    <option value="correct">Calcium Carbonate</option>
+                                </select>
+                                <span id="we-fb-5" class="text-xl min-w-[24px]"></span>
+                            </div>
+                        </div>
+                        <div class="pb-4 last:border-0">
+                            <p class="text-sm font-semibold text-slate-700 mb-2">6. Magnesium + Nitrogen + Oxygen → ?</p>
+                            <div class="flex gap-3 items-center">
+                                <select id="we-6" class="w-full border border-slate-300 rounded-lg text-sm px-4 py-2.5 bg-white text-slate-700" onchange="checkWordEq(6)">
+                                    <option value="">Select product...</option>
+                                    <option value="correct">Magnesium Nitrate</option>
+                                    <option value="wrong1">Magnesium Nitride</option>
+                                    <option value="wrong2">Magnesium Oxide</option>
+                                </select>
+                                <span id="we-fb-6" class="text-xl min-w-[24px]"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balancing Section -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <!-- Instruction Box -->
+                    <div class="bg-indigo-50 border-l-4 border-indigo-600 p-6 rounded-r-lg mb-8">
+                        <h3 class="font-bold text-indigo-900 mb-2">Essential Guidelines</h3>
+                        <div class="space-y-3 text-sm text-indigo-800 leading-relaxed">
+                            <p><strong>Conservation of Matter:</strong> Balancing chemical equations obeys this law. The total number of atoms of the reactants must equal the total number of atoms of the products.</p>
+                            <p class="bg-white/50 p-2 rounded">
+                                <span class="font-bold text-indigo-600">Note:</span> When balancing equations, the number molecules of each element or compound should be in front instead of a subscript or superscript.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                        <span class="bg-indigo-100 text-indigo-700 rounded-lg w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">2</span>
+                        Balancing Symbol Equations
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-6">Enter coefficients to balance the equations. Leave as <strong>1</strong> if single.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Eq 1: Na + Cl2 -> NaCl -->
+                        <div class="bg-slate-900 p-5 rounded-xl text-white shadow-inner">
+                            <div class="font-mono text-center text-lg mb-4 flex items-center justify-center gap-2">
+                                <input type="number" id="bal-1-1" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">Na</span> 
+                                + 
+                                <input type="number" id="bal-1-2" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">Cl<sub>2</sub></span>
+                                <span class="text-slate-500">→</span>
+                                <input type="number" id="bal-1-3" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">NaCl</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-slate-700 pt-3">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Sodium Chloride</span>
+                                <button onclick="checkBalancing(1, [2,1,2])" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">Verify</button>
+                            </div>
+                            <div id="bal-fb-1" class="h-4 mt-2 text-xs text-center font-bold tracking-wide"></div>
+                        </div>
+
+                        <!-- Eq 2: H2 + O2 -> H2O -->
+                        <div class="bg-slate-900 p-5 rounded-xl text-white shadow-inner">
+                            <div class="font-mono text-center text-lg mb-4 flex items-center justify-center gap-2">
+                                <input type="number" id="bal-2-1" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">H<sub>2</sub></span> 
+                                + 
+                                <input type="number" id="bal-2-2" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">O<sub>2</sub></span>
+                                <span class="text-slate-500">→</span>
+                                <input type="number" id="bal-2-3" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">H<sub>2</sub>O</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-slate-700 pt-3">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Water</span>
+                                <button onclick="checkBalancing(2, [2,1,2])" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">Verify</button>
+                            </div>
+                            <div id="bal-fb-2" class="h-4 mt-2 text-xs text-center font-bold tracking-wide"></div>
+                        </div>
+
+                         <!-- Eq 3: N2 + H2 -> NH3 -->
+                         <div class="bg-slate-900 p-5 rounded-xl text-white shadow-inner">
+                            <div class="font-mono text-center text-lg mb-4 flex items-center justify-center gap-2">
+                                <input type="number" id="bal-3-1" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">N<sub>2</sub></span> 
+                                + 
+                                <input type="number" id="bal-3-2" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">H<sub>2</sub></span>
+                                <span class="text-slate-500">→</span>
+                                <input type="number" id="bal-3-3" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">NH<sub>3</sub></span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-slate-700 pt-3">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Ammonia</span>
+                                <button onclick="checkBalancing(3, [1,3,2])" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">Verify</button>
+                            </div>
+                            <div id="bal-fb-3" class="h-4 mt-2 text-xs text-center font-bold tracking-wide"></div>
+                        </div>
+
+                         <!-- Eq 4: Al + O2 -> Al2O3 -->
+                         <div class="bg-slate-900 p-5 rounded-xl text-white shadow-inner">
+                            <div class="font-mono text-center text-lg mb-4 flex items-center justify-center gap-2">
+                                <input type="number" id="bal-4-1" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">Al</span> 
+                                + 
+                                <input type="number" id="bal-4-2" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">O<sub>2</sub></span>
+                                <span class="text-slate-500">→</span>
+                                <input type="number" id="bal-4-3" class="w-12 h-10 bg-slate-700 text-white border border-slate-600 focus:border-cyan-400 text-center rounded-lg text-sm font-bold" min="1" placeholder="1"> <span class="text-slate-400">Al<sub>2</sub>O<sub>3</sub></span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-slate-700 pt-3">
+                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Aluminium Oxide</span>
+                                <button onclick="checkBalancing(4, [4,3,2])" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">Verify</button>
+                            </div>
+                            <div id="bal-fb-4" class="h-4 mt-2 text-xs text-center font-bold tracking-wide"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="tab-quiz" class="tab-content hidden fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+                    <div class="bg-slate-900 p-8 text-white text-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-cyan-900 opacity-20 matrix-bg"></div>
+                        <h2 class="text-3xl font-extrabold brand-font relative z-10">Final Assessment</h2>
+                        <p class="text-slate-300 mt-2 relative z-10">Verify your understanding</p>
+                    </div>
+                    
+                    <div class="p-8 sm:p-10" id="quiz-container">
+                        <!-- Questions will be injected here via JS -->
+                    </div>
+
+                    <div class="bg-slate-50 p-6 border-t border-slate-100 flex justify-between items-center" id="quiz-controls">
+                        <div class="text-slate-500 font-bold text-sm tracking-wide">
+                            QUESTION <span id="current-q-num" class="text-slate-900 text-lg">1</span> / 10
+                        </div>
+                        <button onclick="nextQuestion()" class="bg-cyan-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-cyan-700 transition shadow-md" id="next-btn">Next Question</button>
+                    </div>
+                    
+                    <div id="quiz-result" class="hidden p-12 text-center">
+                        <div class="text-6xl mb-6">🏆</div>
+                        <h3 class="text-3xl font-bold mb-4 text-slate-900">Module Complete</h3>
+                        <p class="text-xl text-slate-600 mb-8">You scored <span id="final-score" class="font-extrabold text-cyan-600 text-3xl">0</span> out of 10.</p>
+                        <button onclick="resetQuiz()" class="bg-slate-800 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-700 transition shadow-lg">Retake Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-8 mt-auto border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm font-medium">
+            <p>&copy; 2025 STEMatrix Education. Revision Module: Atoms, Elements, Compounds & Mixtures.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            
+            // Update button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                // Reset standard buttons
+                if(btn.id !== 'btn-quiz') {
+                    btn.classList.remove('bg-slate-800', 'text-white');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+            
+            // Highlight active button (if not quiz, quiz has unique style)
+            const activeBtn = document.getElementById('btn-' + tabName);
+            if(tabName !== 'quiz') {
+                activeBtn.classList.remove('text-slate-300');
+                activeBtn.classList.add('bg-slate-800', 'text-white');
+            }
+            
+            // Re-trigger animations
+            const tab = document.getElementById('tab-' + tabName);
+            tab.classList.remove('fade-in');
+            void tab.offsetWidth; // trigger reflow
+            tab.classList.add('fade-in');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Visualizer Logic ---
+        function setVisualizer(type) {
+            const container = document.getElementById('particle-container');
+            const text = document.getElementById('definition-text');
+            container.innerHTML = '';
+            
+            let svgContent = '';
+            let def = '';
+
+            if (type === 'element') {
+                // Element: Same atoms
+                svgContent = `
+                    <svg viewBox="0 0 400 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="150" cy="100" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="200" cy="100" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="250" cy="100" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="300" cy="100" r="20" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                    </svg>`;
+                def = "<span class='font-bold text-blue-600'>ELEMENT</span>: Consists of only one type of atom.";
+            } else if (type === 'compound') {
+                // Compound: Bonded different atoms
+                svgContent = `
+                    <svg viewBox="0 0 400 200" class="w-full h-full">
+                        <!-- Molecule 1 -->
+                        <line x1="100" y1="100" x2="130" y2="100" stroke="#64748b" stroke-width="4" />
+                        <circle cx="100" cy="100" r="15" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="130" cy="100" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                        
+                        <!-- Molecule 2 -->
+                        <line x1="200" y1="80" x2="230" y2="80" stroke="#64748b" stroke-width="4" />
+                        <circle cx="200" cy="80" r="15" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="230" cy="80" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+
+                        <!-- Molecule 3 -->
+                        <line x1="300" y1="120" x2="330" y2="120" stroke="#64748b" stroke-width="4" />
+                        <circle cx="300" cy="120" r="15" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="330" cy="120" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                    </svg>`;
+                def = "<span class='font-bold text-green-600'>COMPOUND</span>: Two or more different atoms chemically bonded together.";
+            } else if (type === 'mixture') {
+                // Mixture: Different atoms, not bonded
+                svgContent = `
+                    <svg viewBox="0 0 400 200" class="w-full h-full">
+                        <circle cx="80" cy="50" r="15" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="120" cy="150" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                        <circle cx="200" cy="80" r="15" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="250" cy="140" r="15" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                        <circle cx="320" cy="60" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                        <!-- A small molecule in the mix -->
+                        <line x1="150" y1="50" x2="170" y2="50" stroke="#64748b" stroke-width="3" />
+                        <circle cx="150" cy="50" r="8" fill="#10b981" />
+                        <circle cx="170" cy="50" r="8" fill="#10b981" />
+                    </svg>`;
+                def = "<span class='font-bold text-purple-600'>MIXTURE</span>: Different substances together but NOT chemically bonded.";
+            }
+            
+            container.innerHTML = svgContent;
+            text.innerHTML = `<span class="fade-in">${def}</span>`;
+        }
+
+        // --- Naming Logic ---
+        function checkWordEq(id) {
+            const select = document.getElementById(`we-${id}`);
+            const feedback = document.getElementById(`we-fb-${id}`);
+            
+            if (select.value === 'correct') {
+                select.classList.remove('border-red-500');
+                select.classList.add('border-green-500', 'bg-green-50');
+                feedback.innerHTML = '✅';
+            } else if (select.value.startsWith('wrong')) {
+                select.classList.remove('border-green-500', 'bg-green-50');
+                select.classList.add('border-red-500');
+                feedback.innerHTML = '❌';
+            } else {
+                select.classList.remove('border-red-500', 'border-green-500', 'bg-green-50');
+                feedback.innerHTML = '';
+            }
+        }
+
+        // --- Balancing Logic ---
+        function checkBalancing(id, correctArr) {
+            // Default 0 for NaN, but treat empty or 0 as 1 for logic if user intends 'blank' as 1
+            let v1 = parseInt(document.getElementById(`bal-${id}-1`).value);
+            let v2 = parseInt(document.getElementById(`bal-${id}-2`).value);
+            let v3 = parseInt(document.getElementById(`bal-${id}-3`).value);
+
+            // Handle empty/undefined as 1 (chemistry convention)
+            if (!v1) v1 = 1;
+            if (!v2) v2 = 1;
+            if (!v3) v3 = 1;
+
+            const fb = document.getElementById(`bal-fb-${id}`);
+
+            if (v1 === correctArr[0] && v2 === correctArr[1] && v3 === correctArr[2]) {
+                fb.innerHTML = 'BALANCED CORRECTLY';
+                fb.className = "h-4 mt-2 text-xs text-center font-extrabold tracking-widest text-green-400";
+            } else {
+                fb.innerHTML = 'INCORRECT RATIO';
+                fb.className = "h-4 mt-2 text-xs text-center font-bold tracking-widest text-red-400";
+            }
+        }
+
+        // --- Quiz Logic ---
+        const quizQuestions = [
+            {
+                q: "The Law of ______________ states that matter cannot be created or destroyed.",
+                options: ["Relativity", "Chaos", "Conservation of matter", "Equilibrium"],
+                correct: 2
+            },
+            {
+                q: "The smallest part of an element that can take part in chemical reactions is known as an/a _____.",
+                options: ["Atom", "Mixture", "Suspension", "Colloid"],
+                correct: 0
+            },
+            {
+                q: "What substance is made up of one type of atoms?",
+                options: ["Mixture", "Element", "Compound", "Suspension"],
+                correct: 1
+            },
+            {
+                q: "Where is a proton located in an atom?",
+                options: ["Electronic shells", "Energy shells", "Orbitals", "Nucleus"],
+                correct: 3
+            },
+            {
+                q: "A ___________ is two or more atoms that are chemically bonded.",
+                options: ["Compound", "Mixture", "Element", "Colloid"],
+                correct: 0
+            },
+            {
+                q: "Complete the name: Rubidium + Fluorine → ______________.",
+                options: ["Radium fluoride", "Rubidium fluorine", "Rubidium fluorate", "Rubidium fluoride"],
+                correct: 3
+            },
+            {
+                q: "A combination of two or more substances that can be physically separated is known as a/an ________________.",
+                options: ["Element", "Mixture", "Suspension", "Compound"],
+                correct: 1
+            },
+            {
+                q: "Balance the equation:  __Na + __O2 → __Na2O",
+                options: ["2, 1, 2", "4, 1, 2", "2, 2, 2", "1, 4, 2"],
+                correct: 1
+            },
+            {
+                q: "The periodic table shows the elements in order of atomic _____________.",
+                options: ["Number", "Mass", "Weight", "Shape"],
+                correct: 0
+            },
+            {
+                q: "Most of the mass of an atom is concentrated in the _________________.",
+                options: ["Electronic shell", "Energy shell", "Nucleus", "Neutron"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let quizFinished = false;
+
+        function loadQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            // Generate HTML for current question
+            const q = quizQuestions[currentQuestion];
+            const qHTML = `
+                <div class="mb-6 fade-in">
+                    <h3 class="text-xl font-bold text-slate-800 mb-6">${currentQuestion + 1}. ${q.q}</h3>
+                    <div class="space-y-4">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="selectAnswer(${idx})" class="quiz-opt w-full text-left p-5 rounded-xl border border-slate-200 hover:border-cyan-400 hover:bg-cyan-50/50 transition font-medium text-slate-700 shadow-sm" id="opt-${idx}">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = qHTML;
+            document.getElementById('current-q-num').innerText = currentQuestion + 1;
+            document.getElementById('next-btn').style.display = 'none'; // Hide next button until answered
+        }
+
+        function selectAnswer(idx) {
+            if (document.querySelector('.quiz-opt.disabled')) return; // Prevent re-clicking
+
+            const q = quizQuestions[currentQuestion];
+            const correctIdx = q.correct;
+            const opts = document.querySelectorAll('.quiz-opt');
+
+            opts.forEach((btn, i) => {
+                btn.classList.add('disabled', 'cursor-not-allowed');
+                btn.removeAttribute('onclick');
+                if (i === correctIdx) {
+                    btn.classList.add('correct-answer');
+                } else if (i === idx) {
+                    btn.classList.add('wrong-answer');
+                }
+            });
+
+            if (idx === correctIdx) score++;
+
+            // Show Next button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.innerText = (currentQuestion === quizQuestions.length - 1) ? "Finish Quiz" : "Next Question";
+            nextBtn.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                loadQuiz();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-controls').style.display = 'none';
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('quiz-controls').style.display = 'flex';
+            loadQuiz();
+        }
+
+        // Initialize
+        loadQuiz();
+
+    </script>
+</body>
+</html>
